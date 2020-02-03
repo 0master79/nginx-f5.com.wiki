@@ -1,35 +1,36 @@
 Welcome to the nginx-f5.com wiki!
 编译安装nginx 1.14.2
-sudo wget -P /etc/yum.repos.d https://cs.nginx.com/static/files/nginx-plus-7.4.repo
-sudo mkdir /home/geek/nginx/
-cd /home/geek/nginx/
-wget http://nginx.org/download/nginx-1.14.2.tar.gz
-tar -xzf nginx-1.14.2.tar.gz 
-cd nginx-1.14.2
+`sudo wget -P /etc/yum.repos.d https://cs.nginx.com/static/files/nginx-plus-7.4.repo`
 
-whereis vim
-cp -r contrib/vim/* /usr/share/vim/vimfiles/ /*将nginx的vim附加到本机*/
+`sudo mkdir /home/geek/nginx/`
+`cd /home/geek/nginx/`
+`wget http://nginx.org/download/nginx-1.14.2.tar.gz`
+`tar -xzf nginx-1.14.2.tar.gz `
+`cd nginx-1.14.2`
+
+`whereis vim`
+`cp -r contrib/vim/* /usr/share/vim/vimfiles/` /*将nginx的vim附加到本机*/
 注：：如果本机没有vim，可以使用yum install vim -y命令安装。
 
 有必要对make编译环境更新
-yum -y install gcc gcc-c++ autoconf automake make
-yum -y install pcre-devel
-yum install -y zlib-devel
+`yum -y install gcc gcc-c++ autoconf automake make`
+`yum -y install pcre-devel`
+`yum install -y zlib-devel`
 
 创建个nginx目录，后面用作编译后的存放目录
-cd /home/geek/
-mkdir nginx
+`cd /home/geek/`
+`mkdir nginx`
 
 开始编译
-cd /home/geek/nginx-1.14.2
-./configure --prefix=/home/geek/nginx/
-make
-make install
+`cd /home/geek/nginx-1.14.2`
+`./configure --prefix=/home/geek/nginx/`
+`make`
+`make install`
 
 启动nginx
-cd /home/geek/nginx/sbin/
-./nginx
-vim nginx.conf
+`cd /home/geek/nginx/sbin/`
+`./nginx`
+`vim nginx.conf`
 [root@localhost conf]# vim nginx.conf
    ` gzip_comp_level 2;`
 
@@ -118,7 +119,8 @@ vim nginx.conf
 
 `}`
 修改配置文件后重启nginx，他需要重新加载 nginx.conf
-./nginx -s reload
+`./nginx -s reload`
 
 (如果启动有提示配置文件问题的原因，可以尝试 /home/geek/nginx/sbin/nginx -c /home/geek/nginx/conf/nginx.conf命令)
 
+验证是否成功， 浏览器访问 192.168.182.123:8080
