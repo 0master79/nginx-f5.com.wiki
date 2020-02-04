@@ -1,1 +1,19 @@
 静态页面存放位置 /home/geek/nginx/dlib/
+
+见截图
+
+https://github.com/0master79/--nginx/blob/master/%E9%9D%99%E6%80%81%E9%A1%B5%E9%9D%A2%E4%BD%8D%E7%BD%AE.png
+
+修改配置文件
+
+#cd /home/geek/nginx/conf/
+
+vim nginx.conf
+
+见截图
+
+https://github.com/0master79/--nginx/blob/master/nginx.conf%E4%BF%AE%E6%94%B9.png
+
+重启nginx服务，加载修改后的配置文件
+# ../sbin/nginx -s reload  
+到这里用浏览器访问IP:8080成功即可！
